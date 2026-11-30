@@ -21,48 +21,8 @@ Compare pacnew/pacsave files with original configs. Inspired by Arch Linux `pacd
 ./tools-sigmaos.sh install
 ```
 
-## Usage
+## Commands
 
-```bash
-# Interactive mode
-sigmaos-pacdiff
+`sigmaos-pacdiff` — pacnew/pacsave merger.
 
-# Show diffs for all files
-sigmaos-pacdiff --diff
-
-# Backup and overwrite
-sigmaos-pacdiff --backup --overwrite
-
-# Non-interactive overwrite
-sigmaos-pacdiff --no-confirm --overwrite
-
-# Verbose output
-sigmaos-pacdiff --verbose
-```
-
-## Options
-
-| Option | Description |
-|--------|-------------|
-| `-b, --backup` | Backup original files before replacing |
-| `-o, --overwrite` | Overwrite original files with new versions |
-| `-n, --no-confirm` | Don't ask for confirmation |
-| `-d, --diff` | Show diff for each file |
-| `-v, --verbose` | Verbose output |
-| `-h, --help` | Show this help |
-
-## Interactive Commands
-
-When running interactively, you can choose:
-- `[o]` - Overwrite original with new version
-- `[b]` - Backup original and replace with new version
-- `[k]` - Keep original, delete pac file
-- `[d]` - Show diff
-- `[s]` - Skip this file
-- `[q]` - Quit
-
-## See Also
-
-- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) - Pacman wrapper
-- [SigmaOS-pacman-contrib](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib) - pacman-contrib utilities
-- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) - System update manager
+- `merge/mergeall/locate/view`
