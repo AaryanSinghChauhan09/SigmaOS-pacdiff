@@ -95,12 +95,6 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Find pacnew and pacsave files
-find_pac_files() {
-    local pattern="$1"
-    find /etc /usr /var /opt -name "*.pacnew" -o -name "*.pacsave" 2>/dev/null | grep "$pattern" || true
-}
-
 # Show diff between files
 show_diff() {
     local orig="$1"
@@ -118,6 +112,8 @@ process_pac_file() {
     local pac_file="$1"
     local orig_file="${pac_file%.pacnew}"
     orig_file="${orig_file%.pacsave}"
+    local action
+    local backup_file
 
     if [[ ! -f "$orig_file" ]]; then
         warn "Original file not found: $orig_file"
@@ -136,10 +132,25 @@ process_pac_file() {
         echo ""
     fi
 
+    # Non-interactive modes: --backup implies backup+replace,
+    # --overwrite/--no-confirm imply plain replace.
+    if [[ "$BACKUP" == true || "$OVERWRITE" == true || "$NO_CONFIRM" == true ]]; then
+        if [[ "$BACKUP" == true ]]; then
+            backup_file="${orig_file}.backup.$(date +%Y%m%d_%H%M%S)"
+            sudo cp "$orig_file" "$backup_file"
+            sudo cp "$pac_file" "$orig_file"
+            sudo rm "$pac_file"
+            success "Backed up to $backup_file and replaced $orig_file"
+        else
+            sudo cp "$pac_file" "$orig_file"
+            sudo rm "$pac_file"
+            success "Replaced $orig_file with new version"
+        fi
+        return
+    fi
+
     # Ask for action
-    if [[ "$NO_CONFIRM" == true ]]; then
-        action="overwrite"
-    else
+    {
         echo "Options:"
         echo "  [o]verwrite - Replace original with new version"
         echo "  [b]ackup    - Backup original and replace with new version"
@@ -151,7 +162,7 @@ process_pac_file() {
         read -p "Choose action [o/b/k/d/s/q]: " -n 1 -r
         echo ""
         action="$REPLY"
-    fi
+    }
 
     case "$action" in
         o|O)
