@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pacdiff-maintenance
-description: Maintain SigmaOS-pacdiff (sigmaos): Compare pacnew/pacsave files with original configs. Interactive merge tool for package upgrade configuration files. Inspired by Arch Linux pacdiff.
+description: "Maintain SigmaOS-pacdiff (sigmaos): Compare pacnew/pacsave files with original configs. Interactive merge tool for package upgrade configuration files. Inspired by Arch Linux pacdiff."
 ---
 
 # SigmaOS-pacdiff Maintenance & Parity Skill
