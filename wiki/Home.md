@@ -4,7 +4,7 @@ Compare pacnew/pacsave files with original configs. Interactive merge tool for p
 
 ## Overview
 
-`SigmaOS-pacdiff` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-pacdiff` — Compare pacnew/pacsave files with original configs. Interactive merge tool for package upgrade configuration files. Inspired by Arch Linux pacdiff. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
