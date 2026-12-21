@@ -26,3 +26,10 @@ Compare pacnew/pacsave files with original configs. Inspired by Arch Linux `pacd
 `sigmaos-pacdiff` — pacnew/pacsave merger.
 
 - `merge/mergeall/locate/view`
+
+## See Also
+
+- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
+- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) — declared dependency
