@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-pacdiff"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Compare pacnew/pacsave files with original configs. Interactive merge tool for package upgrade configuration files. Inspired by Arch Linux pacdiff."
 
