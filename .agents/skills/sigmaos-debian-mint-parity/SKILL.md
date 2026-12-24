@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-pacdiff (sigmaos, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-pacdiff (sigmaos, Shell).
 ---
 
 # SigmaOS-pacdiff — Debian & Linux Mint Parity Skill
